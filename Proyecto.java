@@ -11,6 +11,7 @@ public class Proyecto {
     static String[] fechas = new String[5];
     static String[] horas = new String[5];
 
+    
     static String[][] matrizCitas = new String[5][4];
 
     static int cantidad = 0;
@@ -30,6 +31,7 @@ public class Proyecto {
             System.out.println("7. Salir");
             System.out.print("Seleccione una opcion: ");
 
+            
             if (!sc.hasNextInt()) {
                 System.out.println("Error: Por favor ingrese un numero valido.");
                 sc.nextLine();
@@ -41,22 +43,22 @@ public class Proyecto {
 
             switch (opcion) {
                 case 1:
-                    System.out.println("Funcion registrarPaciente en desarrollo...");
+                    registrarPaciente();
                     break;
                 case 2:
-                    System.out.println("Funcion asignarCita en desarrollo...");
+                    asignarCita();
                     break;
                 case 3:
-                    System.out.println("Funcion recorrerPacientes en desarrollo...");
+                    recorrerPacientes();
                     break;
                 case 4:
-                    System.out.println("Funcion buscarPaciente en desarrollo...");
+                    buscarPaciente();
                     break;
                 case 5:
-                    System.out.println("Funcion ordenarPacientes en desarrollo...");
+                    ordenarPacientes();
                     break;
                 case 6:
-                    System.out.println("Funcion mostrarMatrizCitas en desarrollo...");
+                    mostrarMatrizCitas();
                     break;
                 case 7:
                     System.out.println("Gracias por utilizar el sistema.");
@@ -159,15 +161,94 @@ public class Proyecto {
             }
         }
 
-
+        // Actualización en vectores
         fechas[posicion] = fecha;
         horas[posicion] = hora;
 
-
+        // Actualización en matriz
         matrizCitas[posicion][2] = fecha;
         matrizCitas[posicion][3] = hora;
 
         System.out.println("Cita asignada correctamente.");
     }
-}
 
+    public static void recorrerPacientes() {
+
+        if (cantidad == 0) {
+            System.out.println("No hay pacientes registrados.");
+            return;
+        }
+
+        System.out.println("\n--- LISTA DE PACIENTES ---");
+
+        for (int i = 0; i < cantidad; i++) {
+            System.out.println("\nPaciente: " + nombres[i]);
+            System.out.println("Documento: " + documentos[i]);
+            System.out.println("Fecha de cita: " + fechas[i]);
+            System.out.println("Hora de cita: " + horas[i]);
+        }
+    }
+
+    public static void buscarPaciente() {
+
+        System.out.print("Ingrese el documento que desea buscar: ");
+        String documento = sc.nextLine().trim();
+
+        boolean encontrado = false;
+
+        for (int i = 0; i < cantidad; i++) {
+            if (documentos[i].equals(documento)) {
+                System.out.println("\nPaciente encontrado.");
+                System.out.println("Nombre: " + nombres[i]);
+                System.out.println("Documento: " + documentos[i]);
+                System.out.println("Fecha: " + fechas[i]);
+                System.out.println("Hora: " + horas[i]);
+
+                encontrado = true;
+                break;
+            }
+        }
+
+        if (!encontrado) {
+            System.out.println("No se encontro el paciente.");
+        }
+    }
+
+    public static void ordenarPacientes() {
+
+        if (cantidad == 0) {
+            System.out.println("No hay pacientes para ordenar.");
+            return;
+        }
+
+        String[] nombresOrdenados = Arrays.copyOf(nombres, cantidad);
+        Arrays.sort(nombresOrdenados);
+
+        System.out.println("\n--- PACIENTES ORDENADOS ALFABETICAMENTE ---");
+
+        for (int i = 0; i < nombresOrdenados.length; i++) {
+            System.out.println((i + 1) + ". " + nombresOrdenados[i]);
+        }
+
+        System.out.println("Vector ordenado: " + Arrays.toString(nombresOrdenados));
+    }
+
+    public static void mostrarMatrizCitas() {
+
+        if (cantidad == 0) {
+            System.out.println("La matriz de citas esta vacia.");
+            return;
+        }
+
+        System.out.println("\n--- MATRIZ CONSOLIDADA DE CITAS ---");
+        System.out.println("Documento\t| Nombre\t| Fecha\t\t| Hora");
+        System.out.println("--------------------------------------------------------");
+
+        for (int i = 0; i < cantidad; i++) {
+            for (int j = 0; j < matrizCitas[i].length; j++) {
+                System.out.print(matrizCitas[i][j] + "\t\t| ");
+            }
+            System.out.println();
+        }
+    }
+}
